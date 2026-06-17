@@ -1,0 +1,32 @@
+service: "service:SeattleEnergyService"
+
+description: |
+  API de prédiction de consommation d'énergie (SiteEnergyUse kBtu) pour Seattle.
+  Entrées "citoyen-friendly" + validation Pydantic + préprocessing embarqué.
+
+labels:
+  project: "seattle-energy"
+  stage: "demo"
+
+models:
+  - "seattle_energy_rf_reduced:latest"
+
+include:
+  - "service.py"
+  - "schemas.py"
+  - "features.py"
+  - "README.md"
+
+python:
+  packages: 
+    - bentoml==1.4.35
+    - numpy==2.4.2
+    - pandas==3.0.0
+    - pydantic==2.12.5
+    - pydantic-core==2.41.5
+    - scikit-learn==1.8.0
+  lock_packages: true
+
+docker:
+  distro: "debian"
+  python_version: "3.11"
